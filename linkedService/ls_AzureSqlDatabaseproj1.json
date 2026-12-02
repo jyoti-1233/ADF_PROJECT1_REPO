@@ -5,7 +5,7 @@
 		"type": "AzureSqlDatabase",
 		"typeProperties": {
 			"server": "project1serverjyoti.database.windows.net",
-			"database": "project1dbjyoti",
+			"database": "free_project1_db",
 			"encrypt": "mandatory",
 			"trustServerCertificate": false,
 			"authenticationType": "SQL",
