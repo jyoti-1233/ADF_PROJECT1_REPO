@@ -189,9 +189,6 @@
 			"adf_run_id": {
 				"type": "string",
 				"defaultValue": "csv123"
-			},
-			"adf_run_id_inner": {
-				"type": "string"
 			}
 		},
 		"variables": {
