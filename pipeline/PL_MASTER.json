@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "source to silver postgres",
+				"name": "source to silver adls_csv",
 				"type": "ExecutePipeline",
 				"dependsOn": [],
 				"policy": {
@@ -53,7 +53,7 @@
 				"type": "ExecutePipeline",
 				"dependsOn": [
 					{
-						"activity": "source to silver postgres",
+						"activity": "source to silver adls_csv",
 						"dependencyConditions": [
 							"Completed"
 						]
