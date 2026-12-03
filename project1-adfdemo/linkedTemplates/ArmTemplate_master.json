@@ -37,7 +37,7 @@
 		},
 		"ls_AzureSqlDatabaseproj1_properties_typeProperties_database": {
 			"type": "string",
-			"defaultValue": "project1dbjyoti"
+			"defaultValue": "free_project1_db"
 		},
 		"ls_AzureSqlDatabaseproj1_properties_typeProperties_userName": {
 			"type": "string",

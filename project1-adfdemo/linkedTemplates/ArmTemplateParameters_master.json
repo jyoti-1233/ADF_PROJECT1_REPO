@@ -27,7 +27,7 @@
 			"value": "project1serverjyoti.database.windows.net"
 		},
 		"ls_AzureSqlDatabaseproj1_properties_typeProperties_database": {
-			"value": "project1dbjyoti"
+			"value": "free_project1_db"
 		},
 		"ls_AzureSqlDatabaseproj1_properties_typeProperties_userName": {
 			"value": "jyotiadminproj1"
