@@ -51,51 +51,6 @@
 					"isSequential": true,
 					"activities": [
 						{
-							"name": "Set variable1",
-							"type": "SetVariable",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
-							"dependsOn": [],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"variableName": "testvar",
-								"value": {
-									"value": "@string(item())",
-									"type": "Expression"
-								}
-							}
-						},
-						{
-							"name": "Set variable12",
-							"type": "SetVariable",
-							"state": "Inactive",
-							"onInactiveMarkAs": "Succeeded",
-							"dependsOn": [
-								{
-									"activity": "Set variable1",
-									"dependencyConditions": [
-										"Succeeded"
-									]
-								}
-							],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"variableName": "testvar2",
-								"value": {
-									"value": "@string(item().table_id)",
-									"type": "Expression"
-								}
-							}
-						},
-						{
 							"name": "Insert Inprogress",
 							"type": "Script",
 							"dependsOn": [],
@@ -191,6 +146,23 @@
 										"type": "Expression"
 									}
 								}
+							}
+						},
+						{
+							"name": "Fail1",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Execute Pipeline1",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "INNER PIPLINE FAILED",
+								"errorCode": "G500"
 							}
 						}
 					]
