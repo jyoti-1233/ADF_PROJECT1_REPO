@@ -1,0 +1,14 @@
+{
+	"name": "pl_email_send",
+	"properties": {
+		"parameters": {
+			"adf_run_id": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "caresync"
+		},
+		"annotations": []
+	}
+}
