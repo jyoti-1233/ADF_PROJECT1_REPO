@@ -33,14 +33,7 @@
 			{
 				"name": "prepare email body header",
 				"type": "SetVariable",
-				"dependsOn": [
-					{
-						"activity": "Read all table status",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
+				"dependsOn": [],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -83,7 +76,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "subject",
-					"value": ""
+					"value": {
+						"value": "@{pipeline().globalParameters.env} | @{if(greater(activity('ckeck overall failed count').output.firstRow.count,0),'FAILED','SUCCESS')} | CARESYNC MASTER RUN",
+						"type": "Expression"
+					}
 				}
 			},
 			{
@@ -98,6 +94,48 @@
 					"secureInput": false
 				},
 				"userProperties": []
+			},
+			{
+				"name": "PREPARE LOGIC APP BODY",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Read all table status",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare email body header",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare email body footer",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "prepare email subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logic app body",
+					"value": {
+						"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body header\":\"@{variables('bodyheader')}\",\n\"body footer\":\"@{variables('footer')}\",\n\"status table\":activity('Read all table status').output.value\n}",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"parameters": {
@@ -109,10 +147,13 @@
 			"bodyheader": {
 				"type": "String"
 			},
-			"footer ": {
+			"footer": {
 				"type": "String"
 			},
 			"subject": {
+				"type": "String"
+			},
+			"logic app body": {
 				"type": "String"
 			}
 		},
