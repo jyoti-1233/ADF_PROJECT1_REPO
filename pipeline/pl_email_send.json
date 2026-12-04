@@ -18,7 +18,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from [ctrl].[audit_log] where adf_run_id = '@{pipeline().parameters.adf_run_id}'",
+							"value": "IF EXISTS (\n    SELECT 1\n    FROM [ctrl].[audit_log]\n    WHERE adf_run_id = '@{pipeline().parameters.adf_run_id}'\n)\nBEGIN\n    SELECT *\n    FROM [ctrl].[audit_log]\n    WHERE adf_run_id = '@{pipeline().parameters.adf_run_id}';\nEND\nELSE\nBEGIN\n    SELECT 'Something is wrong. Please check.' AS ErrorMessage;\nEND",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
