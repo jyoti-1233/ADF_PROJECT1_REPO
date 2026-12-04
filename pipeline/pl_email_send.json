@@ -54,8 +54,8 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "bodyheader",
-					"value": "for any support please reach out to this id--abc@gmail.com "
+					"variableName": "footer",
+					"value": "for any support, please reach out to this id--abc@gmail.com "
 				}
 			},
 			{
@@ -147,7 +147,7 @@
 				"typeProperties": {
 					"variableName": "logic app body",
 					"value": {
-						"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body header\":\"@{variables('bodyheader')}\",\n\"body footer\":\"@{variables('footer')}\",\n\"status table\":activity('Read all table status').output.value\n}",
+						"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body header\":\"@{variables('bodyheader')}\",\n\"body footer\":\"@{variables('footer')}\",\n\"status table\":@{activity('Read all table status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
