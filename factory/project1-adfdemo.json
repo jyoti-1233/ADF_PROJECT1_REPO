@@ -5,6 +5,10 @@
 			"email_recipient": {
 				"type": "string",
 				"value": "jyoti.thakur0720@gmail.com"
+			},
+			"env": {
+				"type": "string",
+				"value": "PROD"
 			}
 		}
 	},
