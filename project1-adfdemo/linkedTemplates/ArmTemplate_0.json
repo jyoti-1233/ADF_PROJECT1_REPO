@@ -1286,7 +1286,7 @@
 						"typeProperties": {
 							"variableName": "logic app body",
 							"value": {
-								"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body header\":\"@{variables('bodyheader')}\",\n\"body footer\":\"@{variables('footer')}\",\n\"status table\":@{activity('Read all table status').output.value}\n}",
+								"value": "{\n\"subject\":\"@{variables('subject')}\",\n\"email_receipients\":\"@{pipeline().globalParameters.email_recipient}\",\n\"body_header\":\"@{variables('bodyheader')}\",\n\"body_footer\":\"@{variables('footer')}\",\n\"status_table\":@{activity('Read all table status').output.value}\n}",
 								"type": "Expression"
 							}
 						}
@@ -1649,6 +1649,32 @@
 								}
 							}
 						}
+					},
+					{
+						"name": "Execute Pipeline1",
+						"type": "ExecutePipeline",
+						"dependsOn": [
+							{
+								"activity": "silver_to_gold",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"pipeline": {
+								"referenceName": "pl_email_send",
+								"type": "PipelineReference"
+							},
+							"waitOnCompletion": true,
+							"parameters": {
+								"adf_run_id": "@pipeline().RunId"
+							}
+						}
 					}
 				],
 				"policy": {
@@ -1663,7 +1689,8 @@
 			},
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/PL_SOURCE_TO_SILVER_MAIN')]",
-				"[concat(variables('factoryId'), '/pipelines/PL_SILVER_TO_GOLD MAIN')]"
+				"[concat(variables('factoryId'), '/pipelines/PL_SILVER_TO_GOLD MAIN')]",
+				"[concat(variables('factoryId'), '/pipelines/pl_email_send')]"
 			]
 		}
 	]
