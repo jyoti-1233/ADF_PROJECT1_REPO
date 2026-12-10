@@ -1,0 +1,19 @@
+{
+	"name": "ls_generic_ds_AzSql",
+	"properties": {
+		"parameters": {
+			"DATABSE": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "project1serverjyoti.database.windows.net",
+			"database": "@{linkedService().DATABSE}",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SystemAssignedManagedIdentity"
+		}
+	}
+}
