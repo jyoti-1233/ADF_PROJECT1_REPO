@@ -28,7 +28,9 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"TAblename": "table_config",
-							"schemaname": "ctrl"
+							"schemaname": "ctrl",
+							"servername": "project1serverjyoti.database.windows.net",
+							"dbbasename": "free_project1_db"
 						}
 					}
 				]
