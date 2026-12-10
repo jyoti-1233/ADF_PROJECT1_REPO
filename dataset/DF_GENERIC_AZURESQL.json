@@ -1,0 +1,17 @@
+{
+	"name": "DF_GENERIC_AZURESQL",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_generic_server_db_azuredb",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"TAblename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}
