@@ -1,0 +1,22 @@
+{
+	"name": "ls_generic_server_db_azuredb",
+	"properties": {
+		"parameters": {
+			"Server": {
+				"type": "string"
+			},
+			"Database": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "@{linkedService().Server}",
+			"database": "@{linkedService().Database}",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SystemAssignedManagedIdentity"
+		}
+	}
+}
