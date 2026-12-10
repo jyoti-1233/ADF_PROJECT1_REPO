@@ -17,7 +17,6 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "select * from  ctrl.table_config",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -28,7 +27,8 @@
 						"referenceName": "DF_GENERIC_AZURESQL",
 						"type": "DatasetReference",
 						"parameters": {
-							"TAblename": "table_config"
+							"TAblename": "table_config",
+							"schemaname": "ctrl"
 						}
 					}
 				]

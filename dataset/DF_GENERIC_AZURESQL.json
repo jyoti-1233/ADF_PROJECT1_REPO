@@ -6,16 +6,29 @@
 			"type": "LinkedServiceReference",
 			"parameters": {
 				"Server": "project1serverjyoti.database.windows.net",
-				"Database": "database2demo"
+				"Database": "free_project1_db"
 			}
 		},
 		"parameters": {
 			"TAblename": {
 				"type": "string"
+			},
+			"schemaname": {
+				"type": "string"
 			}
 		},
 		"annotations": [],
 		"type": "AzureSqlTable",
-		"schema": []
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().schemaname",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().TAblename",
+				"type": "Expression"
+			}
+		}
 	}
 }
