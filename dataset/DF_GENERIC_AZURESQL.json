@@ -5,8 +5,14 @@
 			"referenceName": "ls_generic_server_db_azuredb",
 			"type": "LinkedServiceReference",
 			"parameters": {
-				"Server": "project1serverjyoti.database.windows.net",
-				"Database": "free_project1_db"
+				"Server": {
+					"value": "@dataset().servername",
+					"type": "Expression"
+				},
+				"Database": {
+					"value": "@dataset().dbbasename",
+					"type": "Expression"
+				}
 			}
 		},
 		"parameters": {
@@ -14,6 +20,12 @@
 				"type": "string"
 			},
 			"schemaname": {
+				"type": "string"
+			},
+			"servername": {
+				"type": "string"
+			},
+			"dbbasename": {
 				"type": "string"
 			}
 		},
